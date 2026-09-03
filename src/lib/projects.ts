@@ -1,6 +1,9 @@
 import type { Category, CategoryMeta, Project } from "@/lib/types";
 import { webDevelopmentProjects } from "@/lib/data/web-development";
+import { webDevelopmentProjectsBatch2 } from "@/lib/data/web-development-batch2";
+import { webDevelopmentProjectsBatch3 } from "@/lib/data/web-development-batch3";
 import { aiProjects } from "@/lib/data/ai-projects";
+import { aiProjectsBatch2 } from "@/lib/data/ai-projects-batch2";
 import { vlsiProjects } from "@/lib/data/vlsi";
 import { iotElectronicsProjects } from "@/lib/data/iot-electronics";
 
@@ -41,7 +44,10 @@ export const categories: CategoryMeta[] = [
 
 export const allProjects: Project[] = [
   ...webDevelopmentProjects,
+  ...webDevelopmentProjectsBatch2,
+  ...webDevelopmentProjectsBatch3,
   ...aiProjects,
+  ...aiProjectsBatch2,
   ...vlsiProjects,
   ...iotElectronicsProjects,
 ];

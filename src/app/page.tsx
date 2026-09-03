@@ -1,10 +1,46 @@
 import Link from "next/link";
-import { ArrowRight, FileCheck2, MessageCircleQuestion, PackageCheck } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Clock,
+  FileCheck2,
+  FileQuestion,
+  HelpCircle,
+  MessageCircleQuestion,
+  PackageCheck,
+} from "lucide-react";
 import Container from "@/components/Container";
 import CategoryCard from "@/components/CategoryCard";
 import ProjectCard from "@/components/ProjectCard";
 import { categories, getFeaturedProjects } from "@/lib/projects";
 import { siteConfig } from "@/lib/site-config";
+
+const painPoints = [
+  {
+    icon: HelpCircle,
+    title: "Not sure where to start",
+    description:
+      "The scope feels overwhelming. You have ideas, but no clear path from concept to completion.",
+  },
+  {
+    icon: Clock,
+    title: "Running out of time",
+    description:
+      "Deadlines are approaching. Reviews are scheduled. The pressure is real and growing.",
+  },
+  {
+    icon: FileQuestion,
+    title: "Can't explain the work",
+    description:
+      "Even if the code runs, you're worried about defending it during a viva or review.",
+  },
+  {
+    icon: AlertTriangle,
+    title: "Fear of the review panel",
+    description:
+      "You've heard stories. Tough questions, failed projects, harsh feedback. It's stressful.",
+  },
+];
 
 const steps = [
   {
@@ -60,6 +96,41 @@ export default function Home() {
                 Talk to Us
               </Link>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-border py-20">
+        <Container>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold sm:text-3xl">
+              If this sounds familiar, you&apos;re not alone.
+            </h2>
+            <p className="mt-3 text-muted">
+              These feelings are shared by thousands of students every
+              semester. Recognizing them is the first step toward clarity.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            {painPoints.map((point) => (
+              <div
+                key={point.title}
+                className="flex items-start gap-4 rounded-xl border border-border bg-surface p-6"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent/20 to-accent-2/20 text-accent">
+                  <point.icon size={20} />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-foreground">
+                    {point.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-muted">
+                    {point.description}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
