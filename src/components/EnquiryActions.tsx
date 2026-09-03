@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { MessageCircle, Mail } from "lucide-react";
-import { buildMailtoLink, buildWhatsAppLink } from "@/lib/site-config";
+import { buildWhatsAppLink } from "@/lib/site-config";
 
 export default function EnquiryActions({
   projectTitle,
@@ -19,13 +20,13 @@ export default function EnquiryActions({
         <MessageCircle size={18} />
         Enquire on WhatsApp
       </a>
-      <a
-        href={buildMailtoLink(`Enquiry: ${projectTitle}`, message)}
+      <Link
+        href={`/contact?project=${encodeURIComponent(projectTitle)}`}
         className="flex items-center justify-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent/40"
       >
         <Mail size={18} />
         Enquire via Email
-      </a>
+      </Link>
     </div>
   );
 }

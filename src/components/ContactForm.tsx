@@ -2,7 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { buildMailtoLink } from "@/lib/site-config";
+
+type Status = "idle" | "sending" | "sent" | "error";
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
@@ -13,18 +14,66 @@ export default function ContactForm() {
   const [message, setMessage] = useState(
     projectParam ? `Hi, I'm interested in the "${projectParam}" project. ` : ""
   );
+  const [honeypot, setHoneypot] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    window.location.href = buildMailtoLink(
-      projectParam ? `Enquiry: ${projectParam}` : "Website Enquiry",
-      body
+    setStatus("sending");
+    setErrorMessage("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          project: projectParam ?? undefined,
+          honeypot,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Something went wrong.");
+      }
+
+      setStatus("sent");
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <div className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm text-emerald-300">
+        Thanks — your message has been sent. We&apos;ll get back to you soon.
+      </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <input
+        type="text"
+        name="company"
+        value={honeypot}
+        onChange={(e) => setHoneypot(e.target.value)}
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
       <div>
         <label className="mb-1 block text-sm text-muted" htmlFor="name">
           Name
@@ -66,11 +115,17 @@ export default function ContactForm() {
           placeholder="Tell us what you're looking for..."
         />
       </div>
+
+      {status === "error" && (
+        <p className="text-sm text-rose-400">{errorMessage}</p>
+      )}
+
       <button
         type="submit"
-        className="w-full rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+        disabled={status === "sending"}
+        className="w-full rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-60"
       >
-        Send Enquiry
+        {status === "sending" ? "Sending..." : "Send Enquiry"}
       </button>
     </form>
   );

@@ -14,9 +14,3 @@ export function buildWhatsAppLink(message: string) {
   const encoded = encodeURIComponent(message);
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encoded}`;
 }
-
-export function buildMailtoLink(subject: string, body: string) {
-  return `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-    subject
-  )}&body=${encodeURIComponent(body)}`;
-}
